@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>National Parks Portal</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <style>
+        /* === Theme color === */
+        :root {
+            --forest-green: #146C43;
+            --soft-bg: #f6fbf7;
+        }
+
+        html,body {
+            height:100%;
+            margin:0;
+            background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 100%);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        /* Page layout */
+        body { display:flex; flex-direction:column; min-height:100vh; }
+        main { flex:1; }
+
+        /* Navbar */
+        .navbar { background: var(--forest-green) !important; }
+        .navbar-brand { font-weight:700; }
+
+        /* Carousel: slow zoom */
+        .carousel-item img {
+            width:100%;
+            height: 380px;
+            object-fit: cover;
+            transform: scale(1);
+            transition: transform 12s ease-in-out; /* slow zoom */
+        }
+        .carousel-item.active img { transform: scale(1.06); } /* slightly larger while active */
+
+         /* === Floating background SVGs === */
+        .bg-float {
+            position: fixed; inset: 0;
+            pointer-events: none; z-index: 0;
+            overflow: hidden;
+        }
+        .float-anim {
+            position: absolute;
+            opacity: 0.12;
+            animation: floaty linear infinite;
+        }
+        .float-anim.slow { animation-duration: 18s; }
+        .float-anim.fast { animation-duration: 10s; }
+
+      @keyframes floaty {
+    0% { 
+        transform: translateY(0) rotate(0deg); 
+    }
+    50% { 
+        transform: translateY(-30px) rotate(10deg); /* More movement */
+    }
+    100% { 
+        transform: translateY(0) rotate(0deg); 
+    }
+}
+
+.floating {
+    animation: floaty 3s ease-in-out infinite; /* Faster */
+}
+
+        /* reveal on scroll */
+        .reveal { opacity:0; transform: translateY(26px); transition: all 0.7s ease-in-out; }
+        .reveal.active { opacity:1; transform: translateY(0); }
+
+        /* flip card (featured animal) */
+        .flip-card { perspective: 1000px; }
+        .flip-inner { transition: transform 0.8s; transform-style: preserve-3d; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.08); }
+        .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back {
+            backface-visibility: hidden;
+            border-radius:12px;
+            overflow:hidden;
+            height:350px;
+        }
+        .flip-front img { width:100%; height:100%; object-fit:cover; display:block; }
+        .flip-back {
+            background: var(--forest-green);
+            color: #fff;
+            display:flex; align-items:center; justify-content:center; padding:1.25rem;
+            transform: rotateY(180deg);
+        }
+
+        /* highlight sections (cards) */
+        .high-card { border-radius:12px; box-shadow:0 8px 20px rgba(20,108,67,0.07); transition: transform .25s ease, box-shadow .25s ease; }
+        .high-card:hover { transform: translateY(-6px); box-shadow:0 16px 40px rgba(20,108,67,0.12); }
+
+        .btn-cta { background: var(--forest-green); border: none; }
+        .btn-cta:hover { filter:brightness(.95); }
+
+        /* leaf separator (SVG) */
+        .leaf-sep { display:block; width:100%; height:48px; margin: 48px 0; }
+        .leaf-sep svg { display:block; width:100%; height:100%; }
+
+        /* footer */
+        footer { background: var(--forest-green); color: #fff; padding:28px 0; margin-top: 2rem; }
+
+        /* responsive tweaks */
+        @media (max-width:767px){
+            .carousel-item img { height:220px; }
+            .flip-front, .flip-back { height:260px; }
+        }
+    </style>
+    <style>
+    /* Flip Card Styles */
+    .flip-card {
+        background: transparent;
+        width: 300px;
+        height: 400px;
+        perspective: 1000px;
+        margin: auto;
+    }
+    .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+    }
+    .flip-card.flip .flip-card-inner {
+        transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    .flip-card-front img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .flip-card-back {
+        background: #198754;
+        color: #fff;
+        transform: rotateY(180deg);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        text-align: center;
+    }
+    .flip-btn {
+        margin-top: 15px;
+        padding: 7px 15px;
+        background-color: #fff;
+        color: #198754;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Floating background leaves & trees -->
+<div class="bg-float" aria-hidden="true">
+
+    <!-- Leaf 1 -->
+    <svg class="float-anim slow" style="left:8%; top:22%; width:140px;" viewBox="0 0 64 64">
+        <path fill="#146C43"
+              d="M32 2C22 8 8 24 8 40c0 12 10 22 22 22s22-10 22-22C52 24 42 8 32 2z"/>
+    </svg>
+
+    <!-- Leaf 2 -->
+    <svg class="float-anim fast" style="right:10%; top:28%; width:110px;" viewBox="0 0 64 64">
+        <path fill="#1B5E20"
+              d="M32 4C18 12 10 24 10 38c0 10 8 18 18 18s18-8 18-18C46 24 40 10 32 4z"/>
+    </svg>
+
+    <!-- Leaf 3 -->
+    <svg class="float-anim slow" style="left:15%; bottom:15%; width:120px;" viewBox="0 0 64 64">
+        <path fill="#2E7D32"
+              d="M32 6C16 16 6 28 6 40c0 8 6 16 16 18 10 2 18-4 22-12 6-12-2-32-12-40z"/>
+    </svg>
+
+    <!-- Tree Silhouette 1 -->
+    <svg class="float-anim fast" style="right:5%; bottom:10%; width:180px;" viewBox="0 0 100 120">
+        <path fill="#145A32"
+              d="M50 10L20 50h15L15 80h20l-10 30h50L65 80h20L65 50h15z"/>
+    </svg>
+
+    <!-- Tree Silhouette 2 -->
+    <svg class="float-anim slow" style="left:50%; top:12%; width:200px;" viewBox="0 0 100 120">
+        <path fill="#0B3D21"
+              d="M50 0L15 40h18L10 80h25L20 120h60L65 80h25L67 40h18z"/>
+    </svg>
+
+</div>
+
+<div id="header-placeholder"></div>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+  $(function(){
+    $("#header-placeholder").load("header.html");
+  });
+</script>
+
+
+<!-- Carousel (slow zoom) -->
+<div id="animalSlider" class="carousel slide" data-bs-ride="carousel" style="z-index:1; position:relative;">
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#animalSlider" data-bs-slide-to="0" class="active" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#animalSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#animalSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <img src="Images/Home/car1.jpg" class="d-block w-100" alt="Park image 1">
+        </div>
+        <div class="carousel-item">
+            <img src="Images/Home/car2.jpg" class="d-block w-100" alt="Park image 2">
+        </div>
+        <div class="carousel-item">
+            <img src="Images/Home/car3.jpg" class="d-block w-100" alt="Park image 3">
+        </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#animalSlider" data-bs-slide="prev" aria-label="Previous">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#animalSlider" data-bs-slide="next" aria-label="Next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+</div>
+
+<!-- Tooltip under carousel -->
+<div class="text-center mt-2" aria-hidden="false">
+    <small id="carouselTip" class="text-muted" style="opacity:0; transition:opacity .9s ease">⬇ Scroll to explore more wildlife ⬇</small>
+</div>
+
+<main class="container my-5" style="z-index:2; position:relative;">
+
+    <!-- Welcome block (sliding entrance) -->
+    <section class="reveal text-center mb-5">
+        <h1 class="display-6 fw-bold">Welcome to EverGreen National Parks Web Portal</h1>
+        <p class="lead text-muted">Explore wildlife, discover national parks across the country, and download detailed park information.</p>
+    </section>
+
+    <section class="container my-5 text-center">
+    <h3 class="mb-4">🐅 Featured Animals of The Day</h3>
+
+    <div class="row g-4 justify-content-center">
+        <!-- Card 1 -->
+        <div class="col-12 col-md-4 card-col reveal">
+            <div class="flip-card" onclick="flipAnimal(this, event)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="Images/Home/animal.avif" alt="Tiger">
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Tiger</h4>
+                        <p>The majestic Bengal tiger is India’s national animal and a symbol of strength.</p>
+                        <button class="flip-btn" onclick="flipAnimal(this, event)">See Front</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-12 col-md-4 card-col reveal">
+            <div class="flip-card" onclick="flipAnimal(this, event)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="Images/Home/lion.jpg" alt="Lion">
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Lion</h4>
+                        <p>The king of the jungle, known for its majestic mane and roar.</p>
+                        <button class="flip-btn" onclick="flipAnimal(this, event)">See Front</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-12 col-md-4 card-col reveal">
+            <div class="flip-card" onclick="flipAnimal(this, event)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="Images/Home/elephant.jpg" alt="Elephant">
+                    </div>
+                    <div class="flip-card-back">
+                        <h4>Elephant</h4>
+                        <p>The gentle giant of the forest, known for intelligence and memory.</p>
+                        <button class="flip-btn" onclick="flipAnimal(this, event)">See Front</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Leaf separator -->
+    <div class="leaf-sep" aria-hidden="true">
+        <svg viewBox="0 0 1200 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 30 Q300 0 600 30 T1200 30 V50 H0z" fill="var(--forest-green)"/>
+        </svg>
+    </div>
+
+    <!-- Highlights: Popular Parks + Wildlife Facts + Contact CTA -->
+    <section class="row g-4 mb-5">
+
+        <!-- Popular Parks -->
+        <div class="col-lg-4 reveal">
+            <div class="p-4 high-card bg-white h-100">
+                <h4 class="mb-3">Popular Parks</h4>
+                <p class="text-muted">Explore some of our most visited parks — handpicked for breathtaking views and wildlife watching.</p>
+                <ul class="list-unstyled mt-3">
+                    <li>• Yosemite National Park</li>
+                    <li>• Yellowstone National Park</li>
+                    <li>• Grand Canyon National Park</li>
+                    <li>• Great Smoky Mountains National Park</li>
+                </ul>
+                <a href="parks-list.html" class="btn btn-outline-success mt-3">See all parks</a>
+            </div>
+        </div>
+
+        <!-- Wildlife Facts -->
+        <div class="col-lg-4 reveal">
+            <div class="p-4 high-card bg-white h-100">
+                <h4 class="mb-3">Wildlife Facts</h4>
+                <p class="text-muted">Did you know? Many parks are home to ancient trees, rare birds, and resilient species that inspire conservation.</p>
+                <div class="mt-3">
+                    <strong>Tip:</strong> Bring binoculars for better wildlife spotting.
+                </div>
+                <a href="animals.html" class="btn btn-outline-success mt-3">Learn about animals</a>
+            </div>
+        </div>
+
+        <!-- Contact CTA -->
+        <div class="col-lg-4 reveal">
+            <div class="p-4 high-card bg-white h-100 d-flex flex-column">
+                <h4 class="mb-3">Plan a Visit</h4>
+                <p class="text-muted">Need help planning? Contact us for park maps, guides, and safety tips for a memorable visit.</p>
+                <div class="mt-auto">
+                    <a href="contact-us.html" class="btn btn-cta text-white w-100">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaf separator -->
+    <div class="leaf-sep" aria-hidden="true">
+        <svg viewBox="0 0 1200 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 20 Q300 50 600 20 T1200 20 V50 H0z" fill="var(--forest-green)"/>
+        </svg>
+    </div>
+
+</main>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+  $(function(){
+    $("#footer-placeholder").load("footer.html");
+  });
+</script>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    function reveal() {
+        revealEls.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 60) el.classList.add('active');
+        });
+    }
+    window.addEventListener('scroll', reveal);
+    window.addEventListener('load', () => {
+        reveal();
+        // show carousel tooltip softly
+        setTimeout(()=> document.getElementById('carouselTip').classList.add('show'), 900);
+    });
+
+    // subtle accessibility: pause carousel on focus
+    const carouselEl = document.getElementById('animalSlider');
+    carouselEl.addEventListener('mouseenter', () => bootstrap.Carousel.getInstance(carouselEl)?.pause());
+    carouselEl.addEventListener('mouseleave', () => bootstrap.Carousel.getInstance(carouselEl)?.cycle());
+
+    // ensure carousel auto-advances but slowly (Bootstrap default)
+    const car = new bootstrap.Carousel(carouselEl, { interval: 6000, ride: 'carousel' });
+</script>
+
+<script>
+function flipAnimal() {
+    document.getElementById("animalCard").classList.toggle("flip");
+}
+
+// Flip a specific card
+function flipAnimal(el, event) {
+    // Prevent button click from bubbling to parent div
+    if(event) event.stopPropagation();
+
+    // Find the nearest flip-card and toggle flip class
+    const card = el.classList.contains('flip-card') ? el : el.closest('.flip-card');
+    card.classList.toggle('flip');
+}
+</script>
+
+
+</body>
+</html>

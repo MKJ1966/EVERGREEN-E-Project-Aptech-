@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EverGreen Park</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<style>
+/* ===== Body & Fonts ===== */
+body {
+  background: linear-gradient(180deg, #e8f5e9 0%, #ffffff 100%);
+  font-family: 'Poppins', sans-serif;
+  color: #1b5e20;
+}
+
+/* ===== Hero Image ===== */
+#parkImage {
+  max-height: 400px;
+  object-fit: cover;
+  width: 100%;
+  border-radius: 12px;
+  border: 3px solid #66bb6a;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== Hero Text ===== */
+#parkName {
+  color: #2e7d32;
+  font-weight: 700;
+  font-size: 2.5rem;
+}
+
+#parkDesc {
+  color: #388e3c;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== Badges ===== */
+.badge-park {
+  background: linear-gradient(45deg, #2e7d32, #66bb6a);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ===== Buttons ===== */
+.btn-success {
+  background: linear-gradient(45deg, #2e7d32, #66bb6a);
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-success:hover {
+  background: linear-gradient(45deg, #1b5e20, #81c784);
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.btn-outline-secondary {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+.btn-outline-secondary:hover {
+  background: #2e7d32;
+  color: white;
+}
+
+/* ===== Cards ===== */
+.card.card-hover {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #c8e6c9;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.card.card-hover:hover {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+/* ===== Mission / Vision / Values ===== */
+#missionSection .card {
+  background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+  color: white;
+  border: none;
+}
+
+#missionSection .card h5 {
+  color: #fff;
+}
+
+/* ===== Timeline ===== */
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #66bb6a, #2e7d32);
+  margin-right: 10px;
+  margin-top: 5px;
+}
+
+/* ===== Fade-in Animations ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Scroll Reveal for Team & Projects ===== */
+.team-member, .project-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.team-member.active, .project-card.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Floating Background SVGs ===== */
+.bg-float { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+
+.float-anim { 
+  position: absolute; 
+  opacity: 0.12; 
+  animation: floaty linear infinite; 
+}
+
+.float-anim.slow { animation-duration: 18s; }
+.float-anim.fast { animation-duration: 10s; }
+
+@keyframes floaty {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Mission/Vision/Values cards */
+#missionSection .card {
+  background: linear-gradient(135deg, #66bb6a, #43a047);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#missionSection .card h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Add icons inside cards */
+#missionSection .card::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 60px;
+  height: 60px;
+  background-size: cover;
+  opacity: 0.15;
+}
+
+#missionSection .card:nth-child(1)::before {
+  background-image: url('Icons/mission.png'); /* your icon for Mission */
+}
+
+#missionSection .card:nth-child(2)::before {
+  background-image: url('Icons/vision.png'); /* your icon for Vision */
+}
+
+#missionSection .card:nth-child(3)::before {
+  background-image: url('Icons/values.png'); /* your icon for Values */
+}
+
+
+/* ===== Ticket Section ===== */
+#ticketSection {
+  background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+  border-radius: 12px;
+  border: 1px solid #81c784;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+#ticketSection label {
+  font-weight: 600;
+}
+
+.alert-success {
+  background: linear-gradient(45deg, #66bb6a, #2e7d32);
+  border: none;
+  color: white;
+  font-weight: 600;
+}
+
+.team-member {
+  position: relative;
+  background: linear-gradient(135deg, #a5d6a7, #81c784);
+  border-radius: 12px;
+  padding: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member img {
+  border: 3px solid #2e7d32;
+  transition: transform 0.3s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.team-member:hover img {
+  transform: scale(1.05);
+}
+
+.project-card .card {
+  background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+  border: none;
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.project-card .card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #81c784, #66bb6a);
+}
+
+
+/* ===== Support Section ===== */
+.card.bg-light {
+  background: linear-gradient(135deg, #a5d6a7, #81c784);
+  color: white;
+}
+
+/* ===== Footer ===== */
+#footer-placeholder {
+  background: linear-gradient(135deg, #2e7d32, #66bb6a);
+  color: #fff;
+  padding: 40px 20px;
+}
+
+#footer-placeholder a {
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+#footer-placeholder a:hover {
+  color: #ffd700;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Floating background leaves & trees -->
+<div class="bg-float" aria-hidden="true">
+    <svg class="float-anim slow" style="left:8%; top:22%; width:140px;" viewBox="0 0 64 64"><path fill="#146C43" d="M32 2C22 8 8 24 8 40c0 12 10 22 22 22s22-10 22-22C52 24 42 8 32 2z"/></svg>
+    <svg class="float-anim fast" style="right:10%; top:28%; width:110px;" viewBox="0 0 64 64"><path fill="#1B5E20" d="M32 4C18 12 10 24 10 38c0 10 8 18 18 18s18-8 18-18C46 24 40 10 32 4z"/></svg>
+    <svg class="float-anim slow" style="left:15%; bottom:15%; width:120px;" viewBox="0 0 64 64"><path fill="#2E7D32" d="M32 6C16 16 6 28 6 40c0 8 6 16 16 18 10 2 18-4 22-12 6-12-2-32-12-40z"/></svg>
+    <svg class="float-anim fast" style="right:5%; bottom:10%; width:180px;" viewBox="0 0 100 120"><path fill="#145A32" d="M50 10L20 50h15L15 80h20l-10 30h50L65 80h20L65 50h15z"/></svg>
+    <svg class="float-anim slow" style="left:50%; top:12%; width:200px;" viewBox="0 0 100 120"><path fill="#0B3D21" d="M50 0L15 40h18L10 80h25L20 120h60L65 80h25L67 40h18z"/></svg>
+</div>
+
+<!-- Header -->
+<div id="header-placeholder"></div>
+<script>$(function(){ $("#header-placeholder").load("header.html"); });</script>
+
+<div class="container py-4">
+
+  <!-- HERO -->
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6">
+      <span class="badge badge-park mb-2 fade-in" style="--delay:0.1s">EverGreen Park</span>
+      <h1 id="parkName" class="fade-in" style="--delay:0.2s"></h1>
+      <p id="parkDesc" class="text-muted fade-in" style="--delay:0.3s"></p>
+      <button class="btn btn-success mt-2 fade-in" style="--delay:0.4s" onclick="openTickets()">Book Tickets</button>
+      <a href="parks-list.html" class="btn btn-outline-secondary mt-2 fade-in" style="--delay:0.5s">Back to Parks</a>
+    </div>
+    <div class="col-md-6 fade-in" style="--delay:0.6s">
+      <img id="parkImage" src="" alt="Park Image">
+    </div>
+  </div>
+
+  <!-- Mission / Vision / Values -->
+  <div class="row text-center mb-4" id="missionSection"></div>
+
+  <!-- History Timeline -->
+  <div class="card card-hover mb-4 p-3 fade-in" style="--delay:0.1s">
+    <h4>Our History</h4>
+    <ul class="list-unstyled mt-3" id="parkHistory"></ul>
+  </div>
+
+  <!-- Team -->
+  <div class="card card-hover mb-4 p-3">
+    <h4>Our Team</h4>
+    <div class="row mt-3" id="parkTeam"></div>
+  </div>
+
+  <!-- Conservation Projects -->
+  <div class="row mb-4" id="parkProjects"></div>
+
+  <!-- Visitor Info -->
+  <div class="card card-hover mb-4 p-3 fade-in" style="--delay:0.2s">
+    <h4>Visitor Information</h4>
+    <div class="row mt-3">
+      <div class="col-md-4"><strong>Location:</strong> <span id="parkLocation"></span></div>
+      <div class="col-md-4"><strong>Opening Hours:</strong> <span id="parkHours"></span></div>
+      <div class="col-md-4"><strong>Ticket Prices:</strong> <span id="parkTicketPrices"></span></div>
+      <div class="col-md-6 mt-2"><strong>Facilities:</strong> <span id="parkFacilities"></span></div>
+      <div class="col-md-6 mt-2"><strong>Contact:</strong> <span id="parkContact"></span></div>
+    </div>
+  </div>
+
+  <!-- Ticket Booking -->
+  <div id="ticketSection" class="card card-hover p-4 mb-4 d-none">
+    <h4>🎟 Ticket Booking</h4>
+    <div class="row mt-3">
+      <div class="col-md-6">
+        <label>Adult Ticket ($30)</label>
+        <select class="form-select" id="adult" onchange="calcTotal()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label>Child Ticket ($15)</label>
+        <select class="form-select" id="child" onchange="calcTotal()">
+          <option value="0">0</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+        </select>
+      </div>
+    </div>
+    <div class="alert alert-success mt-3">Total: $<span id="total">0</span></div>
+    <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#paymentModal">
+  Proceed to Payment
+</button>
+
+  </div>
+
+  <!-- Support -->
+  <div class="card card-hover p-3 mb-4 bg-light fade-in" style="--delay:0.3s">
+    <h5>Support Wildlife Conservation</h5>
+    <p>Through donations and volunteering, you can help save endangered species.</p>
+  </div>
+
+</div>
+
+<!-- Payment Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title">💳 Secure Payment</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <form id="paymentForm" class="needs-validation" novalidate>
+
+        <div class="modal-body">
+
+          <div class="mb-3">
+            <label class="form-label">Cardholder Name</label>
+            <input type="text" class="form-control" required>
+            <div class="invalid-feedback">Please enter cardholder name</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Card Number</label>
+            <input type="text" class="form-control" pattern="\d{16}" maxlength="16" required>
+            <div class="invalid-feedback">Enter a valid 16-digit card number</div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Expiry Date</label>
+              <input type="month" class="form-control" required>
+              <div class="invalid-feedback">Select expiry date</div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label class="form-label">CVV</label>
+              <input type="password" class="form-control" pattern="\d{3}" maxlength="3" required>
+              <div class="invalid-feedback">Enter valid 3-digit CVV</div>
+            </div>
+          </div>
+
+          <div class="alert alert-info">
+            Total Amount: <strong>$<span id="payAmount">0</span></strong>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success w-100">Pay Now</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+  $(function(){
+    $("#footer-placeholder").load("footer.html");
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Park data
+const parks = {
+  Yosemite: {
+    name:"Yosemite National Park",
+    image:"Images/Parks/yosemite.webp",
+    description:"Granite cliffs, waterfalls, and giant sequoias.",
+    mission:"Protect and educate about natural ecosystems.",
+    vision:"A world where nature and people coexist.",
+    values:"Conservation, education, sustainability.",
+    history:[
+      {year:"1890", event:"Park established as a national park."},
+      {year:"1920", event:"Major trails and facilities constructed."},
+      {year:"2020", event:"Over 4 million visitors annually."}
+    ],
+    team:[
+      {name:"Alice Smith", role:"Chief Ranger", image:"https://randomuser.me/api/portraits/women/68.jpg"},
+      {name:"Bob Johnson", role:"Wildlife Biologist", image:"https://randomuser.me/api/portraits/men/32.jpg"},
+      {name:"Carol White", role:"Tour Guide", image:"https://randomuser.me/api/portraits/women/44.jpg"}
+    ],
+    projects:[
+      {title:"Cliff Preservation Program", desc:"Protecting the granite cliffs and natural habitat."},
+      {title:"Visitor Education Program", desc:"Guided tours and workshops for public awareness."},
+      {title:"Wildlife Monitoring", desc:"Monitoring endangered species populations."}
+    ],
+    location:"California, USA",
+    hours:"Open daily 6:00 AM – 8:00 PM",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Parking, Restrooms, Visitor Center",
+    contact:"+1 209-372-0200"
+  },
+
+  Yellowstone: {
+    name:"Yellowstone National Park",
+    image:"Images/Parks/yellowstone.jpg",
+    description:"Known for geothermal features like Old Faithful and abundant wildlife.",
+    mission:"Preserve natural geothermal features and wildlife.",
+    vision:"A sustainable national park with thriving wildlife.",
+    values:"Conservation, education, and safety.",
+    history:[
+      {year:"1872", event:"First national park in the world established."},
+      {year:"1903", event:"Development of visitor centers and roads."},
+      {year:"2023", event:"Annual visitors exceed 4.5 million."}
+    ],
+    team:[
+      {name:"David Green", role:"Park Superintendent", image:"https://randomuser.me/api/portraits/men/20.jpg"},
+      {name:"Emma Brown", role:"Wildlife Specialist", image:"https://randomuser.me/api/portraits/women/21.jpg"},
+      {name:"James Lee", role:"Ranger", image:"https://randomuser.me/api/portraits/men/22.jpg"}
+    ],
+    projects:[
+      {title:"Geyser Protection", desc:"Monitoring geothermal activity and safety."},
+      {title:"Wildlife Conservation", desc:"Protecting bears, wolves, and bison populations."},
+      {title:"Eco-Tourism Program", desc:"Educating visitors on sustainable practices."}
+    ],
+    location:"Wyoming, Montana, Idaho, USA",
+    hours:"Open year-round 24/7",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Visitor Centers, Campgrounds, Parking, Restrooms",
+    contact:"+1 307-344-7381"
+  },
+
+  GrandCanyon: {
+    name:"Grand Canyon National Park",
+    image:"Images/Parks/grandcanyon.avif",
+    description:"World-famous for immense and colorful canyon landscapes.",
+    mission:"Preserve the geological wonders and educate visitors.",
+    vision:"A sustainable park with protected canyon ecosystems.",
+    values:"Conservation, education, safety.",
+    history:[
+      {year:"1919", event:"Park established."},
+      {year:"1930", event:"Major trails and visitor facilities built."},
+      {year:"2022", event:"Over 6 million visitors annually."}
+    ],
+    team:[
+      {name:"Sarah Miller", role:"Chief Ranger", image:"https://randomuser.me/api/portraits/women/30.jpg"},
+      {name:"Tom Wilson", role:"Geologist", image:"https://randomuser.me/api/portraits/men/31.jpg"},
+      {name:"Linda Davis", role:"Tour Guide", image:"https://randomuser.me/api/portraits/women/32.jpg"}
+    ],
+    projects:[
+      {title:"Canyon Preservation", desc:"Protecting rock formations and trails."},
+      {title:"Visitor Education", desc:"Guided tours and geology workshops."},
+      {title:"Wildlife Monitoring", desc:"Monitoring native animals in the park."}
+    ],
+    location:"Arizona, USA",
+    hours:"Open daily 6:00 AM – 8:00 PM",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Parking, Visitor Centers, Restaurants",
+    contact:"+1 928-638-7888"
+  },
+
+  SmokyMountains: {
+    name:"Great Smoky Mountains National Park",
+    image:"Images/Parks/smokymountains.jfif",
+    description:"Renowned for misty mountains and diverse wildlife.",
+    mission:"Protect mountain ecosystems and wildlife.",
+    vision:"A natural sanctuary for flora and fauna.",
+    values:"Conservation, education, and recreation.",
+    history:[
+      {year:"1934", event:"Park created to preserve mountains and forests."},
+      {year:"1950", event:"Roads and facilities expanded."},
+      {year:"2021", event:"More than 12 million visitors per year."}
+    ],
+    team:[
+      {name:"Nancy Adams", role:"Park Superintendent", image:"https://randomuser.me/api/portraits/women/50.jpg"},
+      {name:"Peter Clark", role:"Wildlife Biologist", image:"https://randomuser.me/api/portraits/men/51.jpg"},
+      {name:"Karen Young", role:"Ranger", image:"https://randomuser.me/api/portraits/women/52.jpg"}
+    ],
+    projects:[
+      {title:"Forest Protection", desc:"Maintaining old-growth forests."},
+      {title:"Wildlife Tracking", desc:"Studying black bears and deer populations."},
+      {title:"Visitor Education", desc:"Guided walks and workshops."}
+    ],
+    location:"Tennessee/North Carolina, USA",
+    hours:"Open daily 24 hours",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Visitor Centers, Parking, Trails",
+    contact:"+1 865-436-1200"
+  },
+
+  GrandTeton: {
+    name:"Grand Teton National Park",
+    image:"Images/Parks/grandteton.jpg",
+    description:"Dramatic mountain peaks, alpine lakes, and wildlife.",
+    mission:"Protect alpine ecosystems and wildlife.",
+    vision:"A preserved alpine environment for future generations.",
+    values:"Conservation, education, recreation.",
+    history:[
+      {year:"1929", event:"Park created as a preserve."},
+      {year:"1950", event:"Major trails and visitor centers built."},
+      {year:"2020", event:"Popular destination for climbers and hikers."}
+    ],
+    team:[
+      {name:"Olivia Scott", role:"Chief Ranger", image:"https://randomuser.me/api/portraits/women/60.jpg"},
+      {name:"Ryan Hall", role:"Wildlife Biologist", image:"https://randomuser.me/api/portraits/men/61.jpg"},
+      {name:"Sophia King", role:"Tour Guide", image:"https://randomuser.me/api/portraits/women/62.jpg"}
+    ],
+    projects:[
+      {title:"Alpine Preservation", desc:"Protecting high mountain habitats."},
+      {title:"Visitor Education", desc:"Climbing safety and ecology workshops."},
+      {title:"Wildlife Monitoring", desc:"Tracking mountain goats and bears."}
+    ],
+    location:"Wyoming, USA",
+    hours:"Open daily 6:00 AM – 9:00 PM",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Parking, Visitor Center, Trails",
+    contact:"+1 307-739-3300"
+  },
+
+  Acadia: {
+    name:"Acadia National Park",
+    image:"Images/Parks/acadia.jfif",
+    description:"Rugged coastline, mountains, and beautiful autumn foliage.",
+    mission:"Preserve coastal and mountain ecosystems.",
+    vision:"A park where natural beauty and wildlife thrive.",
+    values:"Conservation, education, recreation.",
+    history:[
+      {year:"1919", event:"Park established as Sieur de Monts National Monument."},
+      {year:"1929", event:"Became Acadia National Park."},
+      {year:"2022", event:"Thousands visit for hiking and foliage."}
+    ],
+    team:[
+      {name:"Emily Turner", role:"Park Superintendent", image:"https://randomuser.me/api/portraits/women/70.jpg"},
+      {name:"Jack Morris", role:"Wildlife Biologist", image:"https://randomuser.me/api/portraits/men/71.jpg"},
+      {name:"Grace Lewis", role:"Tour Guide", image:"https://randomuser.me/api/portraits/women/72.jpg"}
+    ],
+    projects:[
+      {title:"Coastal Protection", desc:"Preserving rocky coastline and tidepools."},
+      {title:"Forest Conservation", desc:"Protecting mountain forests."},
+      {title:"Visitor Education", desc:"Nature walks and workshops."}
+    ],
+    location:"Maine, USA",
+    hours:"Open daily 5:00 AM – 10:00 PM",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Visitor Center, Trails, Parking",
+    contact:"+1 207-288-3338"
+  },
+
+  Olympic: {
+    name:"Olympic National Park",
+    image:"Images/Parks/olympic.jfif",
+    description:"Diverse ecosystems including mountains, rainforests, and coastline.",
+    mission:"Protect diverse ecosystems and wildlife.",
+    vision:"Preserve biodiversity and promote education.",
+    values:"Conservation, education, sustainability.",
+    history:[
+      {year:"1938", event:"Park established."},
+      {year:"1950", event:"Visitor facilities and trails developed."},
+      {year:"2021", event:"Millions of visitors explore mountains and forests."}
+    ],
+    team:[
+      {name:"Hannah Wilson", role:"Park Superintendent", image:"https://randomuser.me/api/portraits/women/80.jpg"},
+      {name:"Ethan Moore", role:"Wildlife Biologist", image:"https://randomuser.me/api/portraits/men/81.jpg"},
+      {name:"Mia Thompson", role:"Tour Guide", image:"https://randomuser.me/api/portraits/women/82.jpg"}
+    ],
+    projects:[
+      {title:"Rainforest Preservation", desc:"Protecting temperate rainforests."},
+      {title:"Coastal Habitat Protection", desc:"Maintaining tidepools and shorelines."},
+      {title:"Wildlife Monitoring", desc:"Tracking elk, bears, and salmon."}
+    ],
+    location:"Washington, USA",
+    hours:"Open daily 6:00 AM – 8:00 PM",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Visitor Center, Trails, Parking",
+    contact:"+1 360-565-3130"
+  },
+
+  Glacier: {
+    name:"Glacier National Park",
+    image:"Images/Parks/glacier.webp",
+    description:"Glacial valleys, alpine meadows, and pristine lakes.",
+    mission:"Protect alpine and glacial ecosystems.",
+    vision:"Preserve glaciers, wildlife, and scenic beauty.",
+    values:"Conservation, education, recreation.",
+    history:[
+      {year:"1910", event:"Park established."},
+      {year:"1930", event:"Roads and visitor facilities constructed."},
+      {year:"2022", event:"Popular hiking and sightseeing destination."}
+    ],
+    team:[
+      {name:"Liam Walker", role:"Chief Ranger", image:"https://randomuser.me/api/portraits/men/90.jpg"},
+      {name:"Sophia Hall", role:"Wildlife Biologist", image:"https://randomuser.me/api/portraits/women/91.jpg"},
+      {name:"Noah Allen", role:"Tour Guide", image:"https://randomuser.me/api/portraits/men/92.jpg"}
+    ],
+    projects:[
+      {title:"Glacier Preservation", desc:"Protect glaciers and alpine lakes."},
+      {title:"Wildlife Monitoring", desc:"Tracking bears, mountain goats, and birds."},
+      {title:"Visitor Education", desc:"Hiking safety and ecological workshops."}
+    ],
+    location:"Montana, USA",
+    hours:"Open daily 6:00 AM – 9:00 PM",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Visitor Center, Trails, Parking",
+    contact:"+1 406-888-7800"
+  },
+
+  BryceCanyon: {
+    name:"Bryce Canyon National Park",
+    image:"Images/Parks/brycecanyon.jpg",
+    description:"Red rock formations called hoodoos and natural amphitheaters.",
+    mission:"Preserve unique rock formations and landscapes.",
+    vision:"Visitors experience protected geological wonders.",
+    values:"Conservation, education, recreation.",
+    history:[
+      {year:"1928", event:"Park established."},
+      {year:"1935", event:"Trails and viewpoints developed."},
+      {year:"2021", event:"Popular hiking and sightseeing park."}
+    ],
+    team:[
+      {name:"Emma Scott", role:"Park Superintendent", image:"https://randomuser.me/api/portraits/women/100.jpg"},
+      {name:"Lucas Brown", role:"Geologist", image:"https://randomuser.me/api/portraits/men/101.jpg"},
+      {name:"Ava Lewis", role:"Tour Guide", image:"https://randomuser.me/api/portraits/women/102.jpg"}
+    ],
+    projects:[
+      {title:"Hoodoo Preservation", desc:"Protect unique rock formations."},
+      {title:"Visitor Education", desc:"Geology tours and workshops."},
+      {title:"Wildlife Monitoring", desc:"Track small mammals and birds."}
+    ],
+    location:"Utah, USA",
+    hours:"Open daily 6:00 AM – 8:00 PM",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Visitor Center, Trails, Parking",
+    contact:"+1 435-834-5322"
+  },
+
+  Arches: {
+    name:"Arches National Park",
+    image:"Images/Parks/arches.jfif",
+    description:"Over 2,000 natural stone arches and desert landscapes.",
+    mission:"Protect unique geological formations.",
+    vision:"Preserve desert beauty and educate visitors.",
+    values:"Conservation, education, sustainability.",
+    history:[
+      {year:"1929", event:"Park established."},
+      {year:"1938", event:"Visitor facilities constructed."},
+      {year:"2022", event:"Millions of visitors enjoy scenic arches."}
+    ],
+    team:[
+      {name:"Sophia Hill", role:"Chief Ranger", image:"https://randomuser.me/api/portraits/women/110.jpg"},
+      {name:"Mason Wright", role:"Geologist", image:"https://randomuser.me/api/portraits/men/111.jpg"},
+      {name:"Isabella Lopez", role:"Tour Guide", image:"https://randomuser.me/api/portraits/women/112.jpg"}
+    ],
+    projects:[
+      {title:"Arch Preservation", desc:"Monitor and protect sandstone arches."},
+      {title:"Visitor Education", desc:"Desert ecology workshops and tours."},
+      {title:"Wildlife Monitoring", desc:"Tracking desert flora and fauna."}
+    ],
+    location:"Utah, USA",
+    hours:"Open daily 6:00 AM – 8:00 PM",
+    ticketPrices:"Adult $30, Child $15",
+    facilities:"Visitor Center, Trails, Parking",
+    contact:"+1 435-719-2299"
+  }
+};
+
+// Get park from URL
+const params = new URLSearchParams(window.location.search);
+const key = params.get("park");
+const park = parks[key];
+
+if(!park){
+  document.body.innerHTML = "<h2 class='text-center mt-5'>Park Not Found</h2>";
+} else {
+  // Fill hero
+  document.getElementById("parkName").innerText = park.name;
+  document.getElementById("parkDesc").innerText = park.description;
+  document.getElementById("parkImage").src = park.image;
+
+  // Mission/Vision/Values
+  const missionSection = document.getElementById("missionSection");
+  const mvs = [
+    {title:"Our Mission", value: park.mission, delay:0.1},
+    {title:"Our Vision", value: park.vision, delay:0.2},
+    {title:"Our Values", value: park.values, delay:0.3}
+  ];
+  mvs.forEach(m => {
+    const col = document.createElement("div");
+    col.className = "col-md-4 mb-3 fade-in";
+    col.style.setProperty("--delay", `${m.delay}s`);
+    col.innerHTML = `<div class="card card-hover p-3 h-100"><h5>${m.title}</h5><p class="text-muted">${m.value}</p></div>`;
+    missionSection.appendChild(col);
+  });
+
+  // History
+  const historyList = document.getElementById("parkHistory");
+  park.history.forEach((h,i) => {
+    const li = document.createElement("li");
+    li.className = "d-flex align-items-start mb-2 fade-in";
+    li.style.setProperty("--delay", `${i*0.1}s`);
+    li.innerHTML = `<div class="timeline-dot"></div><div><strong>${h.year}</strong> — ${h.event}</div>`;
+    historyList.appendChild(li);
+  });
+
+  // Team
+  const teamDiv = document.getElementById("parkTeam");
+  park.team.forEach(member => {
+    const col = document.createElement("div");
+    col.className = "col-md-4 text-center mb-3 team-member";
+    col.innerHTML = `<img src="${member.image}" class="rounded-circle mb-2" width="100" height="100"><h6>${member.name}</h6><p class="text-muted">${member.role}</p>`;
+    teamDiv.appendChild(col);
+  });
+
+  // Projects
+  const projectsDiv = document.getElementById("parkProjects");
+  park.projects.forEach(p => {
+    const col = document.createElement("div");
+    col.className = "col-md-4 mb-3 project-card";
+    col.innerHTML = `<div class="card card-hover p-3 h-100"><h6>${p.title}</h6><p class="text-muted">${p.desc}</p></div>`;
+    projectsDiv.appendChild(col);
+  });
+
+  // Visitor info
+  document.getElementById("parkLocation").innerText = park.location;
+  document.getElementById("parkHours").innerText = park.hours;
+  document.getElementById("parkTicketPrices").innerText = park.ticketPrices;
+  document.getElementById("parkFacilities").innerText = park.facilities;
+  document.getElementById("parkContact").innerText = park.contact;
+}
+
+// Tickets
+function openTickets(){
+  const section = document.getElementById("ticketSection");
+  section.classList.remove("d-none");
+  section.scrollIntoView({behavior:"smooth"});
+}
+function calcTotal(){
+  const adult = parseInt(document.getElementById("adult").value);
+  const child = parseInt(document.getElementById("child").value);
+  document.getElementById("total").innerText = adult*30 + child*15;
+}
+
+// Scroll reveal
+function revealOnScroll() {
+  document.querySelectorAll('.team-member, .project-card').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 50){
+      el.classList.add('active');
+    }
+  });
+}
+window.addEventListener("scroll", revealOnScroll);
+window.addEventListener("load", revealOnScroll);
+
+// Update payment amount when modal opens
+const paymentModal = document.getElementById('paymentModal');
+paymentModal.addEventListener('show.bs.modal', () => {
+  document.getElementById("payAmount").innerText =
+    document.getElementById("total").innerText;
+});
+
+// Bootstrap validation + fake payment success
+(() => {
+  const form = document.getElementById("paymentForm");
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!form.checkValidity()) {
+      form.classList.add("was-validated");
+      return;
+    }
+
+    // Close modal
+    const modal = bootstrap.Modal.getInstance(paymentModal);
+    modal.hide();
+
+    // Success alert
+    setTimeout(() => {
+      alert("✅ Payment Successful! Your tickets are booked.");
+    }, 300);
+
+    // Reset everything
+    form.reset();
+    form.classList.remove("was-validated");
+    document.getElementById("adult").value = 0;
+    document.getElementById("child").value = 0;
+    document.getElementById("total").innerText = 0;
+
+  });
+})();
+</script>
+</body>
+</html>
